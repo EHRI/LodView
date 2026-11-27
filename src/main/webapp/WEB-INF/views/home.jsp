@@ -9,11 +9,12 @@
 	<article>
 		<header>
 			<div id="logoBanner">
-				<div id="logo"></div>
+				<a id="logoLink" href="${pageContext.request.contextPath}/" title="EHRI Knowledge Graph home"><div id="logo"></div></a>
+				<a id="siteTitle" href="${pageContext.request.contextPath}/">Knowledge Graph<c:if test="${!isProd}"> <sup>Prototype</sup></c:if></a>
 			</div>
 			<hgroup>
 				<h1>
-					<span>Knowledge Graph (Prototype)</span>
+					<span>Welcome to the EHRI Knowledge Graph</span>
 				</h1>
 			</hgroup>
 		</header>
@@ -23,8 +24,11 @@
 					href="https://portal.ehri-project.eu/">EHRI Portal</a> as Linked Open Data (LOD).
 
 				<br/>
+				<c:if test="${!isProd}">
 				<strong>Note:</strong>
-				This Knowledge Graph is a prototype and is still under active development. You can find more information
+				This Knowledge Graph is a prototype and is still under active development.
+				</c:if>
+				You can find more information
 				at the <a href="https://ehri-kg.ehri-project.eu/">EHRI KG project website</a>.
 			</div>
 		</div>

@@ -1,4 +1,5 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%><%@taglib uri="http://www.springframework.org/tags" prefix="sp"%><%@page session="true"%>
+<%-- production flag: LodViewisProd=true hides prototype notices --%><sp:eval expression="'true'.equalsIgnoreCase(T(java.lang.System).getenv('LodViewisProd'))" var="isProd" scope="request" />
 <link href="${conf.getStaticResourceURL()}style.css" rel="stylesheet" type="text/css" />
 <script>
 	document.write('<style type="text/css">');
