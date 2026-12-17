@@ -1,15 +1,49 @@
-/* ***************** */
-/*  CUSTOM CSS HERE  */
-/* ***************** */
+/* ************************************************************ */
+/*  CUSTOM CSS: EHRI look                                       */
+/* ************************************************************ */
+
+:root {
+	/* EHRI theme */
+	--ehri-purple: #472C56;          /* primary text / headings */
+	--ehri-wine: #6C003B;            /* links, accents */
+	--ehri-wine-hover: #980756;      /* link / button hover */
+	--ehri-beige: #DAD7BE;           /* footer */
+	--ehri-black: #46463D;           /* body copy on light backgrounds */
+	--ehri-grey-mid: rgba(0, 0, 0, 0.15);
+
+	--font-headings: 'Barlow', sans-serif;
+	--font-text: 'Barlow', sans-serif;
+
+	/* LodView's own content padding is 24px: the header lines up with it */
+	--page-h: 24px;
+	--page-v: max(1rem, min(2.5rem, 4vw));
+}
+
+/* ---------- Fonts and general colours ---------- */
 
 body {
 	background-color: #fff;
-	color: #000;
+	color: var(--ehri-black);
+	font-family: var(--font-text);
+	font-weight: 400;
+}
+
+strong {
+	font-weight: 700;
+}
+
+a {
+	color: var(--ehri-wine);
+}
+
+a:hover {
+	color: var(--ehri-wine-hover);
 }
 
 h1, h2, h3, h4, h5, h6 {
-	font-family: 'Barlow', sans-serif;
+	font-family: var(--font-headings);
 	font-weight: 700;
+	color: var(--ehri-purple);
 }
 
 body>article h3 {
@@ -17,39 +51,177 @@ body>article h3 {
 	font-weight: 500;
 }
 
-div#logoBanner div#logo {
-	background-size: 155px 124px;
-	background-image: url(../img/ehri-logo.svg);
-	width: 155px;
-	height: 124px;
-	background-position: left center;
-	background-repeat: no-repeat;
-	cursor: pointer;
-}
-
-div#logoBanner {
-    height: 124px;
-	padding-right: 0;
-	margin-top: 15px;
-	margin-bottom: 24px;
-}
+/* ---------- Header: purple bar with logo and site title ---------- */
 
 body>article>header {
 	display: flex;
-	flex-wrap: wrap;
-	margin-bottom: 24px;
+	flex-direction: column;
+	align-items: stretch;
+	margin: 0 0 24px;
 }
 
-body>article>header>hgroup {
-	background-color: inherit;
-	color: #771646;
-	min-height: unset;
-	padding: 40px 0 0 24px;
+div#logoBanner {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	height: auto;
+	padding: 1rem var(--page-h);
+	margin: 0;
+	background-color: var(--ehri-purple);
 }
+
+div#logoBanner div#logo {
+	flex: none;
+	background-image: url(../img/ehri-logo-reverse.svg);
+	background-size: contain;
+	background-position: left center;
+	background-repeat: no-repeat;
+	width: 12rem;
+	height: 2.5rem;
+	cursor: pointer;
+}
+
+/* site title link next to the logo (markup in home/resource/error.jsp), like ehri-project.eu's ".header.main .title" */
+div#logoBanner a#siteTitle {
+	font-family: var(--font-headings);
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: #fff;
+	padding-left: 1.25rem;
+	border-left: 1px solid rgba(255, 255, 255, 0.35);
+	text-decoration: none;
+}
+
+div#logoBanner a#siteTitle sup {
+	vertical-align: super;
+	font-size: 0.6em;
+	font-style: italic;
+	line-height: 0;
+}
+
+div#logoBanner a#siteTitle:hover {
+	color: #fff;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (min-width: 60rem) {
+	div#logoBanner div#logo {
+		width: 15rem;
+		height: 3.1rem;
+	}
+
+	div#logoBanner a#siteTitle {
+		font-size: 1.25rem;
+	}
+}
+
+@media ( -webkit-min-device-pixel-ratio : 2) , ( min-resolution : 192dpi) {
+	div#logoBanner div#logo {
+		background-image: url(../img/ehri-logo-reverse.svg);
+	}
+}
+
+/* Page title. "body>article>header>hgroup" beats the inline colorPair
+   rule from inc/header.jsp. */
+body>article>header>hgroup {
+	position: relative;
+	background: none;
+	color: var(--ehri-purple);
+	min-height: unset;
+	padding: var(--page-v) var(--page-h) 0;
+}
+
+body>article>header>hgroup>h1 {
+	font-family: var(--font-headings);
+	font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+	line-height: 1.15;
+	font-weight: 500;
+	color: var(--ehri-purple);
+	padding-top: 0;
+	margin-right: 3rem;
+}
+
+body>article>header>hgroup>h1>span {
+	padding-right: 0;
+}
+
+body>article>header>hgroup>h2 {
+	font-family: var(--font-text);
+	font-size: 1rem;
+	font-weight: 400;
+	padding: 0.75rem 0 0 0;
+	margin: 0;
+}
+
+body>article>header>hgroup>h2:empty {
+	display: none;
+}
+
+body>article>header>hgroup h2 a.iri {
+	font-family: var(--font-text);
+	color: var(--ehri-wine);
+	font-weight: 400;
+	word-break: break-all;
+	margin-bottom: 0.25rem;
+}
+
+body>article>header>hgroup h2 a.iri:hover {
+	color: var(--ehri-wine-hover);
+}
+
+body>article>header>hgroup h2 span.istance {
+	font-family: var(--font-text);
+	display: block !important;
+	float: unset !important;
+	text-align: unset !important;
+	margin-left: 0;
+	color: var(--ehri-purple);
+}
+
+body>article>header>hgroup h2 span.istance a {
+	color: var(--ehri-purple);
+	font-weight: 500;
+}
+
+/* "an entity of type:" label */
+body>article>header>hgroup h2 span.istance a span.istanceOf {
+	font-family: var(--font-text);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: red;
+}
+
+/* the class name after "an entity of type:" */
+body>article>header>hgroup h2 .istance a span {
+	color: red;
+	font-weight: 700;
+}
+
+/* LodLive icon: sit inside the title area, tinted purple */
+#seeOnLodlive {
+	top: var(--page-v);
+	right: var(--page-h);
+	filter: grayscale(1) brightness(0.45) sepia(1) hue-rotate(240deg) saturate(2);
+	opacity: 0.6;
+}
+
+#seeOnLodlive:hover {
+	opacity: 1;
+}
+
+#errorPage header hgroup h1 {
+	padding: unset;
+}
+
+/* ---------- Abstract (as before, with EHRI colours) ---------- */
 
 body>article>#abstract {
 	background-color: inherit;
-	color: #000;
+	color: var(--ehri-black);
 	padding: 0 24px;
 	margin-bottom: 24px;
 	font-size: 1.2em;
@@ -57,69 +229,110 @@ body>article>#abstract {
 }
 
 body>article>#abstract .value a {
-	color: #771646;
-}
-
-body>article>header>hgroup>h1 {
-	font-size: 2em;
-	padding-top: unset;
-	line-height: 1.5em;
-	font-weight: 500;
-}
-
-body>article>header>hgroup>h2 {
-	padding-bottom: 0;
-	margin-bottom: 24px;
-}
-
-body>article>header>hgroup>h2:empty {
-	display: none;
-}
-
-body>article>header>hgroup>h1>span {
-	padding-right: unset;
-}
-
-#seeOnLodLive {
-	top: 42px;
-	filter: sepia(200%) hue-rotate(97deg) brightness(50%) saturate(420%) invert(.9);
-	opacity: .8;
-}
-
-#errorPage header hgroup h1 {
-	padding: unset;
-}
-
-body>article>header>hgroup h2 a.iri {
-	font-family: 'Roboto', sans-serif;
-	color: #771646;
-	font-weight: 400;
-}
-
-body>article>header>hgroup h2 span.istance {
-	font-family: Roboto, sans-serif;
-	display: block !important;
-	float: unset !important;
-	text-align: unset !important;
-	color: #771646;
-}
-
-body>article>header>hgroup h2 .istance a span {
-	color: red;
+	color: var(--ehri-wine);
 }
 
 aside {
 	display: none;
 }
 
-@media ( -webkit-min-device-pixel-ratio : 2) , ( min-resolution : 192dpi) {
-	div#logoBanner div#logo {
-		background-image: url(../img/ehri-logo.svg);
-	}
+/* ---------- Footer ---------- */
+
+/* keep the footer at the bottom of the window on short pages */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
 }
 
-#endpoint, #endpoint a {
-	color: #b4b4b4;
+body>article {
+	flex: 1 0 auto;
+}
+
+footer {
+	background-color: var(--ehri-beige);
+	color: var(--ehri-black);
+	padding: var(--page-v) var(--page-h);
+	min-height: unset;
+	font-family: var(--font-headings);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1.5rem;
+}
+
+#download,
+#endpoint {
+	float: none;
+	position: static;
+	margin: 0;
+}
+
+/* LodView logo is white-on-transparent: darken it for the beige band */
+footer #linkBack {
+	filter: brightness(0) saturate(100%) opacity(0.7);
+}
+
+#download a#linkGit {
+	margin-top: 1rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	color: var(--ehri-black);
+}
+
+#endpoint,
+#endpoint a {
+	color: var(--ehri-black);
+	font-size: 0.875rem;
+}
+
+#endpoint a {
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+#endpoint a:hover {
+	color: var(--ehri-wine);
+}
+
+#license {
+	background: var(--ehri-beige);
+	color: var(--ehri-black);
+	font-family: var(--font-text);
+	border-top: 1px solid var(--ehri-grey-mid);
+}
+
+#license div {
+	padding: 0 var(--page-h);
+}
+
+#license div a {
+	color: var(--ehri-black);
+}
+
+/* ---------- Colours and fonts of LodView's load bar, tooltips, side navigator ---------- */
+
+/* "body div#loadPanel" beats the inline colorPair rule */
+body div#loadPanel {
+	background-color: var(--ehri-purple);
+}
+
+div#loadPanel>p {
+	font-family: var(--font-text);
+	font-weight: 400;
+}
+
+.tooltip {
+	background-color: var(--ehri-purple);
+	font-family: var(--font-text);
+	font-weight: 400;
+}
+
+#navigator div.hover:hover span {
+	background-color: var(--ehri-purple);
+	font-family: var(--font-text);
 }
 
 /* ********************************** */
@@ -127,4 +340,4 @@ aside {
 /* ********************************** */
 #customFooter {
 	display: none;
-} 
+}

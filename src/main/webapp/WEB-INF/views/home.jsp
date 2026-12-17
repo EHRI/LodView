@@ -9,11 +9,12 @@
 	<article>
 		<header>
 			<div id="logoBanner">
-				<div id="logo"></div>
+				<a id="logoLink" href="${pageContext.request.contextPath}/" title="EHRI Knowledge Graph home"><div id="logo"></div></a>
+				<a id="siteTitle" href="${pageContext.request.contextPath}/">Knowledge Graph<c:if test="${!isProd}"> <sup>Prototype</sup></c:if></a>
 			</div>
 			<hgroup>
 				<h1>
-					<span>Knowledge Graph (Prototype)</span>
+					<span>Welcome to the EHRI Knowledge Graph</span>
 				</h1>
 			</hgroup>
 		</header>
@@ -23,8 +24,11 @@
 					href="https://portal.ehri-project.eu/">EHRI Portal</a> as Linked Open Data (LOD).
 
 				<br/>
+				<c:if test="${!isProd}">
 				<strong>Note:</strong>
-				This Knowledge Graph is a prototype and is still under active development. You can find more information
+				This Knowledge Graph is a prototype and is still under active development.
+				</c:if>
+				You can find more information
 				at the <a href="https://ehri-kg.ehri-project.eu/">EHRI KG project website</a>.
 			</div>
 		</div>
@@ -39,7 +43,7 @@
 					archival descriptions, etc.) as linked data, and you can link to them from you own data.</p>
 				<p>This KG aligns the data to <a href="https://www.ica.org/en/records-in-contexts-ontology">Records in Context Ontology (RiC-O)</a>
 					and uses <a href="https://schema.org/">schema.org</a> and own EHRI properties for completion.
-					This specific use and combination is formalised through the <a href="http://lod.ehri-project-test.eu/ontology">EHRI ontology</a></p>
+					This specific use and combination is formalised through the <a href="${conf.getHomeUrl()}ontology">EHRI ontology</a></p>
 				<p>As an ongoing effort to connect with other KGs in the LOD cloud, and to our partners' own efforts, the EHRI KG is now connected to:</p>
 				<ul id="linksToOtherKGs">
 					<li><a href="http://dati.cdec.it/">CDEC person database</a>: We connect the people mentioned in
@@ -152,10 +156,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT ?country ?countryLabel WHERE {
 	?country a ehri:Country ;
@@ -175,10 +179,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT ?institution ?institutionLabel WHERE {
 	ehri_countries:ar a ehri:Country ;
@@ -200,10 +204,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT * WHERE {
 	ehri_countries:ar a ehri:Country ;
@@ -233,10 +237,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT ?record ?recordLabel WHERE {
   		?record a ehri:RecordSet ;
@@ -257,10 +261,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT ?record ?recordLabel ?scopeAndContent WHERE {
   		?record a ehri:RecordSet ;
@@ -283,11 +287,11 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
-PREFIX ehri_terms: &lt;http://lod.ehri-project-test.eu/vocabularies/ehri-terms/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
+PREFIX ehri_terms: &lt;${conf.getIRInamespace()}vocabularies/ehri-terms/&gt;
 
 SELECT ?record ?recordLabel WHERE {
 		?record a ehri:RecordSet ;
@@ -308,10 +312,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT (COUNT(?record) as ?totalRecords) WHERE {
 		ehri_countries:gb a ehri:Country ;
@@ -334,10 +338,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT ?institution (COUNT(?record) as ?totalRecords) WHERE {
   	ehri_countries:gb a ehri:Country ;
@@ -360,10 +364,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT ?country (AVG(?totalRecordByInstitution) as ?meanByCountry) WHERE {
 	?country a ehri:Country ;
@@ -389,10 +393,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 
 SELECT ?countryLabel (count(?record) as ?recordsCount) WHERE {
 	?country a ehri:Country ;
@@ -425,10 +429,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 PREFIX bio-ext: &lt;http://dati.cdec.it/lod/bio-ext/&gt;
 
 SELECT ?survivor (COUNT(?record) as ?recordCount) WHERE {
@@ -457,10 +461,10 @@ PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
 PREFIX schema: &lt;http://schema.org/&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-PREFIX ehri:  &lt;http://lod.ehri-project-test.eu/ontology#&gt;
-PREFIX ehri_institutions: &lt;http://lod.ehri-project-test.eu/institutions/&gt;
-PREFIX ehri_units: &lt;http://lod.ehri-project-test.eu/units/&gt;
-PREFIX ehri_countries: &lt;http://lod.ehri-project-test.eu/countries/&gt;
+PREFIX ehri:  &lt;${conf.getIRInamespace()}ontology#&gt;
+PREFIX ehri_institutions: &lt;${conf.getIRInamespace()}institutions/&gt;
+PREFIX ehri_units: &lt;${conf.getIRInamespace()}units/&gt;
+PREFIX ehri_countries: &lt;${conf.getIRInamespace()}countries/&gt;
 PREFIX bio-ext: &lt;http://dati.cdec.it/lod/bio-ext/&gt;
 PREFIX shoah: &lt;http://dati.cdec.it/lod/shoah/&gt;
 
@@ -495,7 +499,7 @@ SELECT ?record WHERE {
 			.replaceAll(";", "%3B")
 			.replaceAll("\n", "%0A")
 			.replaceAll("\t", "%09");
-		let url = "${conf.homeUrl}/query/#query=" + code;
+		let url = "${conf.homeUrl}query/#query=" + code;
 		window.open(url, '_blank');
 	}
 

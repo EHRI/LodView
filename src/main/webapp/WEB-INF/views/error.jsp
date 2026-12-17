@@ -7,9 +7,8 @@
 	<article>
 		<header>
 			<div id="logoBanner">
-				<div id="logo">
-					<!-- placeholder for logo -->
-				</div>
+				<a id="logoLink" href="${pageContext.request.contextPath}/" title="EHRI Knowledge Graph home"><div id="logo"></div></a>
+				<a id="siteTitle" href="${pageContext.request.contextPath}/">Knowledge Graph<c:if test="${!isProd}"> <sup>Prototype</sup></c:if></a>
 			</div>
 			<hgroup>
 				<div id="owl"></div>
@@ -41,8 +40,5 @@
 		</div>
 	</article> 
 	<script>
- 
-	$('#logo').click(function() {
-		document.location = '${conf.getHomeUrl()}';
-	});</script>
+ </script>
 </body>
