@@ -499,7 +499,7 @@ SELECT ?record WHERE {
 			.replaceAll(";", "%3B")
 			.replaceAll("\n", "%0A")
 			.replaceAll("\t", "%09");
-		let url = "${conf.homeUrl}/query/#query=" + code;
+		let url = "${conf.homeUrl}query/#query=" + code;
 		window.open(url, '_blank');
 	}
 
